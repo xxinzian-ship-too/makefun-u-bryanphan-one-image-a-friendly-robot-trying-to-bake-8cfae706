@@ -349,7 +349,10 @@ def main():
     ellipse(672, 736, 40, 32, (232, 110, 96))
     draw_counter_and_props()
     draw_flour_dust()
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(
+        os.path.abspath(__file__))
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "output.png")
     size = write_png(out)
     print(f"wrote {out} ({W}x{H}, {size} bytes)")
 
